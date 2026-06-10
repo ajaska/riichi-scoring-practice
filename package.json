@@ -1,0 +1,11 @@
+{
+  "name": "riichi-scoring-practice",
+  "version": "1.0.0",
+  "description": "Riichi mahjong score-calculation trainer (PML Team Tournament 2026 rules)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "serve": "npx http-server -p 8088 -c-1 ."
+  },
+  "license": "MIT"
+}

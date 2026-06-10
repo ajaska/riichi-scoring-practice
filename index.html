@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>点数道場 — Riichi Score Trainer · PML 2026</title>
+  <meta name="description" content="Practice riichi mahjong score calculation under PML Team Tournament 2026 rules." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23f3eedd'/%3E%3Ctext x='50' y='72' font-size='60' text-anchor='middle' fill='%23c0392b' font-family='serif' font-weight='bold'%3E点%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="stage">
+    <header class="masthead">
+      <div class="brand">
+        <h1><span class="kanji">点数道場</span></h1>
+        <p class="sub">SCORE TRAINER <span class="dot">·</span> PML TEAM TOURNAMENT 2026 RULES</p>
+      </div>
+      <div class="head-right">
+        <div class="stats" id="stats" title="session stats">
+          <div class="stat"><span id="stat-streak">0</span><label>streak</label></div>
+          <div class="stat"><span id="stat-best">0</span><label>best</label></div>
+          <div class="stat"><span id="stat-acc">–</span><label>accuracy</label></div>
+        </div>
+        <button class="ghost-btn" id="btn-table" type="button">点数表<span class="en">score table</span></button>
+        <button class="ghost-btn" id="btn-settings" type="button">設定<span class="en">settings</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="problem-card" id="problem-card">
+        <div class="context-bar" id="context-bar"></div>
+        <div class="dora-bar" id="dora-bar"></div>
+        <div class="hand-area" id="hand-area"></div>
+
+        <form class="answer-form" id="answer-form" autocomplete="off">
+          <div class="answer-row">
+            <div class="answer-label">飜 <span class="en">HAN</span></div>
+            <div class="seg" id="han-seg"></div>
+          </div>
+          <div class="answer-row" id="fu-row">
+            <div class="answer-label">符 <span class="en">FU</span></div>
+            <div class="seg" id="fu-seg"></div>
+          </div>
+          <div class="answer-row">
+            <div class="answer-label">点 <span class="en">POINTS</span></div>
+            <div class="points-inputs" id="points-inputs"></div>
+            <button class="check-btn" id="check-btn" type="submit">答え合わせ <span class="en">CHECK</span></button>
+          </div>
+        </form>
+
+        <section class="result" id="result" hidden>
+          <div class="verdict" id="verdict"></div>
+          <div class="answer-line" id="answer-line"></div>
+          <div class="breakdown">
+            <div class="bd-col">
+              <h3>役 <span class="en">YAKU</span></h3>
+              <table class="bd-table" id="yaku-table"></table>
+            </div>
+            <div class="bd-col" id="fu-col">
+              <h3>符 <span class="en">FU</span></h3>
+              <table class="bd-table" id="fu-table"></table>
+            </div>
+            <div class="bd-col">
+              <h3>計算 <span class="en">CALC</span></h3>
+              <div class="calc" id="calc-box"></div>
+            </div>
+          </div>
+          <button class="next-btn" id="next-btn" type="button">次の手 NEXT HAND <span class="key">⏎</span></button>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Rules: <a href="https://scoremj.com/event/50" target="_blank" rel="noopener">PML Team Tournament 2026</a>
+        — kiriage mangan · no kazoe yakuman (sanbaiman cap) · 3 aka · double wind pair 2 fu · honba 300
+      </p>
+    </footer>
+  </div>
+
+  <dialog id="dlg-settings">
+    <h2>設定 <span class="en">SETTINGS</span></h2>
+    <label class="toggle"><input type="checkbox" id="set-open" /> Open hands (calls)</label>
+    <label class="toggle"><input type="checkbox" id="set-kans" /> Kans</label>
+    <label class="toggle"><input type="checkbox" id="set-honba" /> Honba counters</label>
+    <label class="toggle"><input type="checkbox" id="set-rare" /> Rare events (haitei · houtei · rinshan · double riichi)</label>
+    <div class="dlg-actions">
+      <button id="settings-close" type="button" class="check-btn">閉じる CLOSE</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-table">
+    <h2>点数表 <span class="en">SCORE TABLE</span></h2>
+    <div id="score-tables"></div>
+    <div class="dlg-actions">
+      <button id="table-close" type="button" class="check-btn">閉じる CLOSE</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
