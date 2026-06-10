@@ -323,6 +323,11 @@ dialog h2 { margin: 0 0 16px; font-family: 'Shippori Mincho B1', serif; font-siz
 #score-tables h3 { font-family: 'Shippori Mincho B1', serif; font-size: 17px; margin: 14px 0 8px; }
 .score-table.limits th { text-align: left; }
 .score-table.limits td { font-weight: 700; }
+.score-table.fu-ref th { text-align: left; font-weight: 500; color: var(--ink); }
+.score-table.fu-ref td { text-align: left; color: var(--ink-dim); }
+.score-table.fu-ref td.num { text-align: center; font-weight: 700; color: var(--ink); font-size: 13px; width: 56px; }
+.score-table.fu-ref td b { color: var(--ink); }
+.score-table.fu-ref td b.gold { color: var(--gold); }
 
 /* ── responsive ──────────────────────────────────────────── */
 

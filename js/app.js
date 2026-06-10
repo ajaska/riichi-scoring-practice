@@ -414,6 +414,51 @@ function buildScoreTables() {
   const h3 = document.createElement('h3');
   h3.innerHTML = '満貫以上 <span class="en">LIMIT HANDS</span>';
   host.append(h3, lim);
+
+  buildFuReference(host);
+}
+
+function buildFuReference(host) {
+  const h = document.createElement('h3');
+  h.innerHTML = '符の数え方 <span class="en">FU CALCULATION</span>';
+  host.append(h);
+
+  const basics = document.createElement('table');
+  basics.className = 'score-table fu-ref';
+  basics.innerHTML = `
+    <tr><th>副底 Base</th><td class="num">20</td><td>every hand starts here</td></tr>
+    <tr><th>門前ロン Closed-hand ron</th><td class="num">+10</td><td>no open melds (ankan is fine)</td></tr>
+    <tr><th>ツモ Tsumo</th><td class="num">+2</td><td>not added with pinfu</td></tr>
+    <tr><th>待ち Wait: 嵌張・辺張・単騎</th><td class="num">+2</td><td>closed (4_6), edge (12→3 / 89→7), pair wait</td></tr>
+    <tr><th>待ち Wait: 両面・双碰</th><td class="num">+0</td><td>open wait, shanpon</td></tr>
+    <tr><th>雀頭 Pair: dragon / seat / round wind</th><td class="num">+2</td><td><b class="gold">double wind pair = 2 fu</b> (PML rule, not 4)</td></tr>
+  `;
+  host.append(basics);
+
+  const sets = document.createElement('table');
+  sets.className = 'score-table fu-ref';
+  sets.innerHTML = `
+    <tr><th>面子 SETS</th><th>中張 simples 2–8</th><th>幺九 terminals &amp; honors</th></tr>
+    <tr><th>明刻 Open triplet (pon / ron-completed)</th><td class="num">2</td><td class="num">4</td></tr>
+    <tr><th>暗刻 Closed triplet</th><td class="num">4</td><td class="num">8</td></tr>
+    <tr><th>明槓 Open kan</th><td class="num">8</td><td class="num">16</td></tr>
+    <tr><th>暗槓 Closed kan</th><td class="num">16</td><td class="num">32</td></tr>
+    <tr><th>順子 Run</th><td class="num">0</td><td class="num">0</td></tr>
+  `;
+  host.append(sets);
+
+  const notes = document.createElement('table');
+  notes.className = 'score-table fu-ref';
+  notes.innerHTML = `
+    <tr><th>平和ツモ Pinfu tsumo</th><td>flat <b>20</b> fu</td></tr>
+    <tr><th>平和ロン Pinfu ron (closed)</th><td>flat <b>30</b> fu (20 + 10)</td></tr>
+    <tr><th>七対子 Chiitoitsu</th><td>flat <b>25</b> fu — never rounded</td></tr>
+    <tr><th>喰い平和 Open hand, no fu, ron</th><td>scored as <b>30</b> fu</td></tr>
+    <tr><th>切り上げ Rounding</th><td>round <b>up</b> to the next 10 (32 → 40)</td></tr>
+    <tr><th>満貫以上 Mangan and above</th><td>fu no longer affects the score — but 4 han 30 fu and 3 han 60 fu are <b class="gold">kiriage mangan</b>, so count it!</td></tr>
+    <tr><th>嶺上ツモ Rinshan</th><td>counts as tsumo: +2 fu</td></tr>
+  `;
+  host.append(notes);
 }
 
 // ---------- events ----------
